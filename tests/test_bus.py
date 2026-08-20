@@ -2,7 +2,7 @@ from i2c_sim.bus.bus import I2CBus
 from i2c_sim.devices.device import I2CDevice
 
 
-class TestDevice(I2CDevice):
+class MockDevice(I2CDevice):
     def reset(self):
         pass
 
@@ -15,7 +15,7 @@ def test_bus_starts_empty():
 
 def test_device_can_attach():
     bus = I2CBus()
-    device = TestDevice(0x48)
+    device = MockDevice(0x48)
 
     bus.attach(device)
 
@@ -25,7 +25,7 @@ def test_device_can_attach():
 
 def test_device_can_detach():
     bus = I2CBus()
-    device = TestDevice(0x48)
+    device = MockDevice(0x48)
 
     bus.attach(device)
     bus.detach(device)
