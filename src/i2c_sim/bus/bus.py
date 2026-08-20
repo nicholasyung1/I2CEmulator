@@ -1,4 +1,4 @@
-from bus.line import Line
+from i2c_sim.bus.line import Line
 
 class I2CBus:
     def __init__(self):

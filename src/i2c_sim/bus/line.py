@@ -1,4 +1,4 @@
-from signals import SignalState
+from i2c_sim.bus.signals import SignalState
 
 class Line:
     """

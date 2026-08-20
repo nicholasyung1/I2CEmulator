@@ -1,5 +1,5 @@
-from src.bus.bus import I2CBus
-from src.devices.device import I2CDevice
+from i2c_sim.bus.bus import I2CBus
+from i2c_sim.devices.device import I2CDevice
 
 
 class TestDevice(I2CDevice):

@@ -1,4 +1,5 @@
-from src.bus.signals import Line, SignalState
+from i2c_sim.bus.signals import SignalState
+from i2c_sim.bus.line import Line
 
 
 def test_line_defaults_high():
