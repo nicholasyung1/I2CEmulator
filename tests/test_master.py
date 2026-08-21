@@ -1,8 +1,8 @@
+import pytest
 from i2c_sim.bus.bus import I2CBus
 from i2c_sim.bus.signals import SignalState
 from i2c_sim.master.master import I2CMaster
 from i2c_sim.protocol.state_machine import I2CState
-import pytest
 
 
 def test_bus_starts_idle():
@@ -19,7 +19,7 @@ def test_start_condition():
 
     master.start()
 
-    assert bus.state == I2CState.ACTIVE
+    assert bus.state == I2CState.ADDRESS
     assert bus.sda.state == SignalState.LOW
     assert bus.scl.state == SignalState.HIGH
 

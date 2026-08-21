@@ -1,4 +1,5 @@
 from i2c_sim.bus.bus import I2CBus
+from i2c_sim.bus.signals import SignalState
 from i2c_sim.devices.device import I2CDevice
 from i2c_sim.master.master import I2CMaster
 from i2c_sim.protocol.address import AckResult
@@ -81,3 +82,44 @@ def test_master_gets_nack_for_unknown_address():
     result = master.address(0x50)
 
     assert result == AckResult.NACK
+
+
+def test_bus_can_write_bit():
+    bus = I2CBus()
+
+    class Driver:
+        pass
+
+    driver = Driver()
+
+    bus.write_bit(0, driver)
+
+    assert bus.sda.state == SignalState.LOW
+    assert bus.scl.state == SignalState.LOW
+
+
+def test_bus_can_write_one_bit():
+    bus = I2CBus()
+
+    class Driver:
+        pass
+
+    driver = Driver()
+
+    bus.write_bit(1, driver)
+
+    assert bus.sda.state == SignalState.HIGH
+    assert bus.scl.state == SignalState.LOW
+
+
+def test_bus_can_write_byte():
+    bus = I2CBus()
+
+    class Driver:
+        pass
+
+    driver = Driver()
+
+    bus.write_byte_bits(0xA5, driver)
+
+    assert bus.scl.state == SignalState.LOW
