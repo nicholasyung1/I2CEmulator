@@ -1,8 +1,14 @@
 from i2c_sim.bus.bus import I2CBus
 from i2c_sim.devices.device import I2CDevice
+from i2c_sim.master.master import I2CMaster
+from i2c_sim.protocol.address import AckResult
 
 
 class MockDevice(I2CDevice):
+    def __init__(self, address):
+        super().__init__(address)
+        self.read_requested = False
+
     def reset(self):
         pass
 
@@ -32,3 +38,46 @@ def test_device_can_detach():
 
     assert bus.device_count() == 0
     assert device.bus is None
+
+
+def test_find_device_by_address():
+    bus = I2CBus()
+    device = MockDevice(0x48)
+
+    bus.attach(device)
+
+    assert bus.find_device(0x48) is device
+
+
+def test_find_device_returns_none_for_unknown_address():
+    bus = I2CBus()
+    device = MockDevice(0x48)
+
+    bus.attach(device)
+
+    assert bus.find_device(0x50) is None
+
+
+def test_master_can_address_device():
+    bus = I2CBus()
+    master = I2CMaster(bus)
+    device = MockDevice(0x48)
+
+    bus.attach(device)
+
+    master.start()
+
+    result = master.address(0x48)
+
+    assert result == AckResult.ACK
+
+
+def test_master_gets_nack_for_unknown_address():
+    bus = I2CBus()
+    master = I2CMaster(bus)
+
+    master.start()
+
+    result = master.address(0x50)
+
+    assert result == AckResult.NACK

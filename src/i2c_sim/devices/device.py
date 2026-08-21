@@ -18,6 +18,27 @@ class I2CDevice(ABC):
     def disconnect(self) -> None:
         self.bus = None
 
+    def acknowledge(self) -> None:
+        """
+        Pull SDA low to acknowledge a byte.
+        """
+        if self.bus is None:
+            raise RuntimeError("Device is not connected to a bus")
+
+        self.bus.sda.pull_low(self)
+
+    def release_sda(self) -> None:
+        """
+        Release SDA so the pull-up can bring it HIGH.
+        """
+        if self.bus is None:
+            raise RuntimeError("Device is not connected to a bus")
+
+        self.bus.sda.release(self)
+
+    def matches_address(self, address: int) -> bool:
+        return self.address == address
+
     @abstractmethod
     def reset(self) -> None:
         pass

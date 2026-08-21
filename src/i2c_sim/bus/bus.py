@@ -1,4 +1,6 @@
-from i2c_sim.bus.line import Line
+from .line import Line
+from i2c_sim.protocol.state_machine import I2CState
+
 
 class I2CBus:
     def __init__(self):
@@ -6,6 +8,7 @@ class I2CBus:
         self.scl = Line()
 
         self.devices = []
+        self.state = I2CState.IDLE
 
     def attach(self, device) -> None:
         if device in self.devices:
@@ -20,3 +23,10 @@ class I2CBus:
 
     def device_count(self) -> int:
         return len(self.devices)
+
+    def find_device(self, address: int):
+        for device in self.devices:
+            if device.address == address:
+                return device
+
+        return None
